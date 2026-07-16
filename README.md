@@ -24,7 +24,7 @@ A full-stack SaaS CRM landing page built as part of the HelloAaye internship ass
 
 ### Contact Form
 
-![Contact Form](screenshots/contact-form.png)
+![Contact Form](screenshots/Contact-form.png)
 
 ### Admin Dashboard
 
