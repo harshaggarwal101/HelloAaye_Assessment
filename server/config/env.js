@@ -10,7 +10,12 @@ const parseAllowedOrigins = () => {
 
   return raw
     .split(",")
-    .map((origin) => origin.trim())
+    .map((origin) =>
+      origin
+        .trim()
+        .replace(/^["']|["']$/g, "")
+        .replace(/\/+$/, ""),
+    )
     .filter(Boolean);
 };
 
