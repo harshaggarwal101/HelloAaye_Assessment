@@ -2,11 +2,62 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>client</title>
+    <title>FlowCRM — Modern B2B Lead Management & Revenue Pipeline Platform</title>
+    <meta
+      name="description"
+      content="FlowCRM helps B2B revenue teams capture inbound inquiries, score leads transparently, collaborate with internal notes and follow-ups, and convert pipeline faster."
+    />
+    <meta
+      name="keywords"
+      content="B2B CRM, Lead Management, Sales Pipeline, Inquiry Management, SaaS CRM, FlowCRM"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="FlowCRM — Modern B2B Lead Management & Revenue Pipeline Platform"
+    />
+    <meta
+      property="og:description"
+      content="Capture inbound business inquiries, score leads automatically, and manage your entire sales pipeline from one unified CRM workspace."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="FlowCRM — Modern B2B Lead Management Platform"
+    />
+    <meta
+      name="twitter:description"
+      content="Capture, score, assign, and convert B2B sales inquiries in one modern CRM."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var isAdmin = window.location.pathname.startsWith("/admin");
+          var stored = localStorage.getItem(isAdmin ? "admin-theme" : "theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var shouldBeDark =
+            stored === "dark" ||
+            ((stored === "system" || !stored) && isAdmin && prefersDark);
+          if (shouldBeDark) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body>
+  <body class="antialiased selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-300">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

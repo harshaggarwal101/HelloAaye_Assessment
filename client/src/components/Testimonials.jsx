@@ -1,27 +1,23 @@
-const testimonials = [
+import { Quote } from "lucide-react";
+
+const DEMO_SCENARIOS = [
   {
     quote:
-      "FlowCRM helped us organize our sales pipeline and reduce manual follow-ups by nearly 40%.",
-    name: "Sarah Johnson",
-    role: "Sales Director",
-    company: "NovaTech",
-    image: "https://randomuser.me/api/portraits/women/44.jpg",
+      "Routing inbound form submissions directly into a scored Kanban pipeline eliminated manual spreadsheet copy-pasting for our SDR team.",
+    persona: "VP of Sales · B2B SaaS (Demo Scenario)",
+    tag: "Pipeline Automation",
   },
   {
     quote:
-      "The interface is incredibly intuitive. Our team was up and running in less than a day.",
-    name: "Michael Chen",
-    role: "Founder",
-    company: "BrightLabs",
-    image: "https://randomuser.me/api/portraits/men/32.jpg",
+      "Having duplicate detection and corporate domain scoring immediately surfaces enterprise accounts while keeping private notes strictly internal.",
+    persona: "Revenue Operations Lead · FinTech (Demo Scenario)",
+    tag: "Lead Qualification",
   },
   {
     quote:
-      "Everything from lead tracking to reporting feels effortless. It's become part of our daily workflow.",
-    name: "Emily Davis",
-    role: "Operations Manager",
-    company: "PixelForge",
-    image: "https://randomuser.me/api/portraits/women/68.jpg",
+      "Role-based permissions let our sales reps work only their assigned accounts while leadership monitors conversion trends and audit logs.",
+    persona: "Head of Growth · Consulting Agency (Demo Scenario)",
+    tag: "RBAC & Analytics",
   },
 ];
 
@@ -29,64 +25,45 @@ const Testimonials = () => {
   return (
     <section
       id="testimonials"
-      className="bg-zinc-50 py-16 transition-colors duration-300 dark:bg-zinc-900 sm:py-20 lg:py-28"
+      className="bg-zinc-50/70 py-16 dark:bg-zinc-950 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Heading */}
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 sm:text-sm">
-            Testimonials
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">
+            Representative Use Cases
           </p>
-
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-4xl lg:text-5xl">
-            Loved by growing teams.
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
+            How revenue teams apply FlowCRM day to day.
           </h2>
-
-          <p className="mt-5 text-base leading-7 text-zinc-600 dark:text-zinc-400 sm:mt-6 sm:text-lg sm:leading-8">
-            See how businesses are using FlowCRM to build stronger customer
-            relationships and close more deals.
+          <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
+            Illustrative workflow scenarios demonstrating how sales, RevOps, and
+            growth teams structure inbound lead operations.
           </p>
         </div>
 
-        {/* Cards */}
-        <div className="mt-14 grid grid-cols-1 gap-6 sm:mt-16 md:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-8">
-          {testimonials.map((testimonial) => (
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {DEMO_SCENARIOS.map((item) => (
             <div
-              key={testimonial.name}
-              className="flex h-full flex-col rounded-3xl border border-zinc-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-300 hover:shadow-lg dark:border-zinc-700 dark:bg-zinc-900/70 dark:hover:border-zinc-600 sm:p-8"
+              key={item.tag}
+              className="flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/70"
             >
-              {/* Quote Icon */}
-              <span className="text-5xl font-serif leading-none text-zinc-300 dark:text-zinc-600">
-                "
-              </span>
-
-              {/* Quote */}
-              <p className="mt-4 flex-grow text-base leading-7 text-zinc-700 dark:text-zinc-300 sm:text-lg sm:leading-8">
-                {testimonial.quote}
-              </p>
-
-              {/* Author */}
-              <div className="mt-8 flex items-center gap-4 border-t border-zinc-200 pt-6 dark:border-zinc-700">
-                <img
-                  src={testimonial.image}
-                  alt={testimonial.name}
-                  className="h-14 w-14 rounded-full border border-zinc-200 object-cover dark:border-zinc-700"
-                />
-
-                <div>
-                  <h4 className="font-semibold text-zinc-900 dark:text-white">
-                    {testimonial.name}
-                  </h4>
-
-                  <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                    {testimonial.role}
-                  </p>
-
-                  <p className="text-sm font-medium text-zinc-800 dark:text-zinc-300">
-                    {testimonial.company}
-                  </p>
+              <div>
+                <div className="flex items-center justify-between">
+                  <Quote
+                    size={20}
+                    className="text-indigo-600/60 dark:text-indigo-400/60"
+                  />
+                  <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                    {item.tag}
+                  </span>
                 </div>
+                <p className="mt-4 text-sm leading-6 text-zinc-700 dark:text-zinc-300">
+                  “{item.quote}”
+                </p>
               </div>
+              <p className="mt-6 border-t border-zinc-100 pt-4 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+                {item.persona}
+              </p>
             </div>
           ))}
         </div>

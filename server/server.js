@@ -1,31 +1,27 @@
-import express from "express";
-import cors from "cors";
-import dotenv from "dotenv";
+import mongoose from "mongoose";
+import app from "./app.js";
 import connectDB from "./config/db.js";
-import inquiryRoutes from "./routes/inquiryRoutes.js";
-import errorHandler from "./middleware/errorMiddleware.js";
+import { env, validateRequiredEnv } from "./config/env.js";
 
-dotenv.config();
+validateRequiredEnv();
+await connectDB();
 
-connectDB();
-
-const app = express();
-
-app.use(cors());
-app.use(express.json());
-app.use("/api/inquiry", inquiryRoutes);
-app.use(errorHandler);
-
-app.get("/", (req, res) => {
-  res.send("FlowCRM Backend is Running 🚀");
-});
-
-const PORT = process.env.PORT || 8000;
-
-const server = app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+const server = app.listen(env.port, () => {
+  console.log(`FlowCRM server running on port ${env.port} (${env.nodeEnv})`);
 });
 
 server.on("error", (err) => {
-  console.error(err);
+  console.error("Server error:", err);
+  process.exit(1);
 });
+
+const shutdown = async (signal) => {
+  console.log(`${signal} received. Closing server gracefully...`);
+  server.close(async () => {
+    await mongoose.connection.close();
+    process.exit(0);
+  });
+};
+
+process.on("SIGTERM", () => shutdown("SIGTERM"));
+process.on("SIGINT", () => shutdown("SIGINT"));

@@ -1,0 +1,30 @@
+export const COUNTRIES = [
+  { name: "India", code: "IN", dialCode: "+91", placeholder: "+91 98765 43210" },
+  { name: "United States", code: "US", dialCode: "+1", placeholder: "+1 (415) 555-0142" },
+  { name: "United Kingdom", code: "GB", dialCode: "+44", placeholder: "+44 20 7946 0958" },
+  { name: "Canada", code: "CA", dialCode: "+1", placeholder: "+1 (416) 555-0199" },
+  { name: "Australia", code: "AU", dialCode: "+61", placeholder: "+61 412 345 678" },
+  { name: "Germany", code: "DE", dialCode: "+49", placeholder: "+49 30 901820" },
+  { name: "France", code: "FR", dialCode: "+33", placeholder: "+33 1 42 68 55 00" },
+  { name: "Singapore", code: "SG", dialCode: "+65", placeholder: "+65 8123 4567" },
+  { name: "United Arab Emirates", code: "AE", dialCode: "+971", placeholder: "+971 50 123 4567" },
+  { name: "Netherlands", code: "NL", dialCode: "+31", placeholder: "+31 20 794 0820" },
+  { name: "Japan", code: "JP", dialCode: "+81", placeholder: "+81 3-5555-0199" },
+  { name: "Brazil", code: "BR", dialCode: "+55", placeholder: "+55 11 91234-5678" },
+  { name: "Spain", code: "ES", dialCode: "+34", placeholder: "+34 911 23 45 67" },
+  { name: "Italy", code: "IT", dialCode: "+39", placeholder: "+39 02 1234 5678" },
+  { name: "Sweden", code: "SE", dialCode: "+46", placeholder: "+46 8 501 234 56" },
+  { name: "Switzerland", code: "CH", dialCode: "+41", placeholder: "+41 44 580 12 34" },
+  { name: "Ireland", code: "IE", dialCode: "+353", placeholder: "+353 1 654 3210" },
+  { name: "New Zealand", code: "NZ", dialCode: "+64", placeholder: "+64 21 123 4567" },
+  { name: "South Korea", code: "KR", dialCode: "+82", placeholder: "+82 2-312-3456" },
+  { name: "Israel", code: "IL", dialCode: "+972", placeholder: "+972 50-123-4567" },
+  { name: "Mexico", code: "MX", dialCode: "+52", placeholder: "+52 55 1234 5678" },
+  { name: "South Africa", code: "ZA", dialCode: "+27", placeholder: "+27 11 123 4567" },
+  { name: "Indonesia", code: "ID", dialCode: "+62", placeholder: "+62 812-3456-7890" },
+  { name: "Poland", code: "PL", dialCode: "+48", placeholder: "+48 22 123 45 67" },
+  { name: "Other", code: "OTHER", dialCode: "+", placeholder: "+[Code] Phone number" },
+];
+
+export const getCountryByName = (name) =>
+  COUNTRIES.find((c) => c.name === name) || null;

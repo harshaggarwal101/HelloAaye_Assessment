@@ -1,128 +1,83 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 
-const faqs = [
+const FAQS = [
   {
-    question: "What is FlowCRM?",
+    question: "What does FlowCRM do?",
     answer:
-      "FlowCRM is a cloud-based CRM platform that helps businesses manage leads, customers, and sales pipelines from a single workspace. It also provides automation tools, analytics, and collaboration features so your sales team can stay organized and close deals more efficiently.",
+      "FlowCRM combines a conversion-focused public inquiry capture experience with an authenticated B2B Lead Management CRM. Every submission is validated, scored, checked for duplicates, and stored in MongoDB for immediate sales triage.",
   },
   {
-    question: "Can I try FlowCRM for free?",
+    question: "How are incoming business inquiries managed?",
     answer:
-      "Yes. Our Starter plan is completely free and gives you access to the core CRM features. If you need advanced automation, analytics, or team collaboration tools, you can start a free trial of the Growth plan at any time.",
+      "Inquiries enter the CRM with status New and a unique reference ID (e.g., INQ-261204-XXXX). Authorized admins can search, filter, sort, assign leads to sales reps, move deals across an 8-stage Kanban pipeline, add private internal notes, and schedule follow-up reminders.",
   },
   {
-    question: "Can I upgrade or downgrade later?",
+    question: "How secure is the admin dashboard and CRM data?",
     answer:
-      "Absolutely. You can change your subscription whenever your business needs evolve. Your data, customers, and sales history remain intact during the transition, making upgrades and downgrades seamless.",
+      "The /admin workspace requires authentication via bcrypt-hashed credentials and HttpOnly JWT cookies. Endpoints enforce server-side role-based access control (Super Admin, Admin, Sales Rep), rate limiting, NoSQL operator sanitization, and audit logging.",
   },
   {
-    question: "Is my data secure?",
+    question: "Can multiple team members collaborate with different permissions?",
     answer:
-      "Yes. We use secure authentication, encrypted data storage, and role-based access controls to protect your information. Our infrastructure is designed with security best practices to ensure your customer data remains safe.",
+      "Yes. Super Admins manage team accounts and permanent deletions; Admins manage inquiries, assignments, and exports; and Sales Representatives can view and work only the leads assigned to them.",
   },
   {
-    question: "Do you offer enterprise support?",
+    question: "Can I export or import my inquiry data?",
     answer:
-      "Yes. Enterprise customers receive dedicated onboarding, priority support, custom integrations, and advanced security options. Our team works closely with you to ensure a smooth deployment and long-term success.",
+      "Yes. Authorized team members can export filtered or selected inquiries to CSV with spreadsheet formula-injection protection. Admins and Super Admins can also batch-import inquiries from CSV with row validation.",
+  },
+  {
+    question: "How can I contact sales or schedule a walkthrough?",
+    answer:
+      "Use the Contact Sales form directly below on this page. Once submitted, you will receive an instant confirmation with your inquiry reference ID.",
   },
 ];
 
 const FAQ = () => {
-  const [openIndex, setOpenIndex] = useState(null);
+  const [openIndex, setOpenIndex] = useState(0);
 
   return (
     <section
       id="faq"
-      className="bg-white py-16 transition-colors duration-300 dark:bg-zinc-950 sm:py-20 lg:py-28"
+      className="border-t border-zinc-200 bg-white py-16 dark:border-zinc-800 dark:bg-zinc-950 sm:py-24"
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        {/* Header */}
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <div className="text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 sm:text-sm">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">
             FAQ
           </p>
-
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-4xl lg:text-5xl">
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
             Frequently asked questions.
           </h2>
-
-          <p className="mt-5 text-base text-zinc-600 dark:text-zinc-400 sm:mt-6 sm:text-lg">
-            Everything you need to know before getting started.
-          </p>
         </div>
 
-        {/* FAQ List */}
-        <div className="mt-12 sm:mt-16">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
-
+        <div className="mt-10 divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-zinc-50/40 dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900/40">
+          {FAQS.map((faq, idx) => {
+            const isOpen = openIndex === idx;
             return (
-              <div
-                key={faq.question}
-                className="group rounded-xl border-b border-zinc-200 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900"
-              >
+              <div key={faq.question}>
                 <button
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  type="button"
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full cursor-pointer items-center justify-between gap-6 px-2 py-6 text-left"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left"
                 >
-                  <h3
-                    className={`text-base font-medium transition-colors sm:text-lg ${
-                      isOpen
-                        ? "text-black dark:text-white"
-                        : "text-zinc-900 dark:text-zinc-100"
-                    }`}
-                  >
+                  <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 sm:text-base">
                     {faq.question}
-                  </h3>
-
-                  <motion.div
-                    animate={{
-                      rotate: isOpen ? 45 : 0,
-                    }}
-                    transition={{
-                      duration: 0.25,
-                      ease: "easeInOut",
-                    }}
-                    className="shrink-0 text-zinc-700 dark:text-zinc-300"
-                  >
-                    <Plus size={20} />
-                  </motion.div>
+                  </span>
+                  <Plus
+                    size={18}
+                    className={`shrink-0 text-zinc-500 transition-transform duration-200 ${
+                      isOpen ? "rotate-45 text-indigo-600 dark:text-indigo-400" : ""
+                    }`}
+                  />
                 </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{
-                        height: 0,
-                        opacity: 0,
-                        y: -5,
-                      }}
-                      animate={{
-                        height: "auto",
-                        opacity: 1,
-                        y: 0,
-                      }}
-                      exit={{
-                        height: 0,
-                        opacity: 0,
-                        y: -5,
-                      }}
-                      transition={{
-                        duration: 0.35,
-                        ease: [0.25, 1, 0.5, 1],
-                      }}
-                      className="overflow-hidden"
-                    >
-                      <p className="max-w-3xl px-2 pb-6 text-sm leading-7 text-zinc-600 dark:text-zinc-400 sm:text-base sm:leading-8">
-                        {faq.answer}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {isOpen && (
+                  <div className="px-6 pb-5 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                    {faq.answer}
+                  </div>
+                )}
               </div>
             );
           })}

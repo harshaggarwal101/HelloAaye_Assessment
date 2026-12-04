@@ -1,26 +1,25 @@
+const SEGMENTS = [
+  "B2B SAAS TEAMS",
+  "REVENUE OPERATIONS",
+  "GROWTH AGENCIES",
+  "ENTERPRISE SALES",
+  "HIGH-GROWTH STARTUPS",
+];
+
 const TrustedCompanies = () => {
-  const companies = [
-    "STARTUPS",
-    "AGENCIES",
-    "ENTERPRISES",
-    "REMOTE TEAMS",
-    "SCALE-UPS",
-  ];
-
   return (
-    <section className="border-y border-zinc-200 bg-white transition-colors duration-300 dark:border-zinc-800 dark:bg-zinc-950">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-        <p className="text-center text-xs font-medium uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 sm:text-sm">
-          Trusted by modern sales teams worldwide
+    <section className="border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+        <p className="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+          Purpose-built for modern B2B go-to-market teams
         </p>
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-5 sm:gap-x-10 lg:gap-x-12">
-          {companies.map((company) => (
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 sm:gap-x-12">
+          {SEGMENTS.map((segment) => (
             <span
-              key={company}
-              className="whitespace-nowrap text-base font-semibold tracking-wide text-zinc-400 transition-colors duration-200 hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-white sm:text-lg"
+              key={segment}
+              className="text-xs font-semibold tracking-[0.14em] text-zinc-400 dark:text-zinc-500 sm:text-sm"
             >
-              {company}
+              {segment}
             </span>
           ))}
         </div>
